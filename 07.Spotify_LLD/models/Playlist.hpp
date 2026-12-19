@@ -1,27 +1,33 @@
-#include<bits/stdc++.h>
-using namespace std;
 
-class Playlist{
+#pragma once
+
+#include <string>
+#include <vector>
+
+#include "Song.hpp"
+
+class Playlist {
 private:
-  string playlistName;
-  vector<Song*> songList;
+    std::string playlistName;
+    std::vector<Song*> songList;
 
 public:
-  Playlist(string name) : playlistName(name) {}
+    Playlist(const std::string& name)
+        : playlistName(name) {}
 
-  string getPlaylistName() const {
-      return playlistName;
-  }
+    std::string getPlaylistName() const {
+        return playlistName;
+    }
 
-  const vector<Song*> getSongs(){
-    return  songList;
-  }
+    const std::vector<Song*>& getSongs() const {
+        return songList;
+    }
 
-  int getSize(){
-    return (int)songList.size();
-  }
-  void addSongtoPlaylist(Song* song) {
-      songList.push_back(song);
-  }
+    int getSize() const {
+        return static_cast<int>(songList.size());
+    }
 
+    void addSongToPlaylist(Song* song) {
+        songList.push_back(song);
+    }
 };
